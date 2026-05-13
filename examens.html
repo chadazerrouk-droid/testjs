@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Liste des examens</title>
+</head>
+<body>
+<h1>Examens enregistrés</h1>
+<input type="text" id="proprietaire" placeholder="Nom du propriétaire">
+<button id="afficher">Afficher</button>
+<div id="resultat"></div>
+<script>
+const examensData = [
+    {
+        proprietaire: "Jean",
+        titre: "Examen de mathématiques",
+        questions: [
+            { texte: "Calculer 2+2", points: 5 },
+            { texte: "Résoudre x² = 4", points: 10 },
+            { texte: "Tracer une droite", points: 8 }
+        ]
+    },
+    {
+        proprietaire: "Marie",
+        titre: "Examen de français",
+        questions: [
+            { texte: "Conjuguer le verbe être", points: 8 },
+            { texte: "Former une phrase avec 'mais'", points: 6 }
+        ]
+    },
+    {
+        proprietaire: "Jean",
+        titre: "Examen d'anglais",
+        questions: [
+            { texte: "Traduire 'Hello'", points: 3 },
+            { texte: "Conjuguer 'to be'", points: 7 }
+        ]
+    }
+];
+
+document.getElementById('afficher').addEventListener('click', () => {
+    // Lire le nom du propriétaire
+    const proprietaire = document.getElementById('proprietaire').value.trim();
+    
+    // Récupérer les examens depuis les données simulées
+    const exams = examensData.filter(exam => exam.proprietaire === proprietaire);
+    
+    // Vider l'affichage précédent
+    const resultatDiv = document.getElementById('resultat');
+    resultatDiv.innerHTML = '';
+    
+    // Cas où aucun examen n'est trouvé
+    if (exams.length === 0) {
+        resultatDiv.innerHTML = '<p>Aucun examen trouvé pour ce propriétaire.</p>';
+        return;
+    }
+    
+    // Afficher chaque examen et ses questions
+    exams.forEach((exam, i) => {
+        const examDiv = document.createElement('div');
+        examDiv.style.border = '1px solid #ccc';
+        examDiv.style.margin = '10px';
+        examDiv.style.padding = '10px';
+        examDiv.style.borderRadius = '5px';
+        
+        const title = document.createElement('h3');
+        title.textContent = `Examen ${i + 1}: ${exam.titre}`;
+        examDiv.appendChild(title);
+        
+        // Afficher les questions de l'examen
+        const ul = document.createElement('ul');
+        exam.questions.forEach(q => {
+            const li = document.createElement('li');
+            li.textContent = `${q.texte} (${q.points} points)`;
+            ul.appendChild(li);
+        });
+        examDiv.appendChild(ul);
+        resultatDiv.appendChild(examDiv);
+    });
+});
+</script>
+</body>
+</html>
